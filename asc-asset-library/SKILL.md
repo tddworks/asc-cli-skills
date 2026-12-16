@@ -31,7 +31,7 @@ asc asset-placement-groups list --placement-type APP_STORE_SEARCH_RESULTS_ASSET 
 - Each row lists `imageSizes` and `videoSizes` (**Image Sizes** and **Video Sizes** in the table). A slot takes video only if `videoSizes` is present.
 - `WxH-WxH` is a range: any size from the first to the second, at that aspect ratio.
 - `maxCount` is the limit for that feature (`APP_STORE_VERSIONS`, `CUSTOM_PRODUCT_PAGES`, `PRODUCT_PAGE_OPTIMIZATIONS`).
-- asc 0.19.2 and earlier have a single **Sizes** column that shows only the smallest size of a range and mixes images with videos. Update asc, or don't treat that column as the full list.
+- asc 0.19.2 and earlier have a single **Sizes** column that shows only the smallest size of a range and mixes images with videos (fixed by [asc-cli#48](https://github.com/tddworks/asc-cli/pull/48), in the first release after 0.19.2). On those versions, don't treat that column as the full list: use the size table under "Header and search results assets" below, and check `asc --version`.
 
 ## 2. Upload → place
 
