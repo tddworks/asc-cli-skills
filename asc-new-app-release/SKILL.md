@@ -310,7 +310,7 @@ Review the output carefully. For a first-time app, common missing items:
 
 ### Screenshots
 
-Screenshots are required for the first submission. If the user has a screenshot skill or automation:
+Screenshots are required for the first submission. Apple has deprecated screenshot sets, and some devices (e.g. iPhone Duo) only exist in the asset library. Prefer the [asc-asset-library](../asc-asset-library/) skill (`asc screenshots import --to-library`, or `asset-images upload` + `asset-placements create`). Older flow, if the user has a screenshot skill or automation:
 ```bash
 # Create screenshot set for a device
 asc screenshot-sets create \

@@ -33,6 +33,7 @@ asc skills install --name asc-testflight
 | [asc-app-clips](asc-app-clips/) | Manage App Clips and default experiences |
 | [asc-app-infos](asc-app-infos/) | Manage app info and per-locale metadata (name, subtitle, categories) |
 | [asc-app-previews](asc-app-previews/) | Manage app preview video sets and uploads |
+| [asc-asset-library](asc-asset-library/) | Upload screenshots, previews, header and search assets (image or video) through the asset library; iPhone Duo |
 | [asc-app-shots](asc-app-shots/) | Generate App Store screenshots (AI-powered or HTML-based) |
 | [asc-app-wall](asc-app-wall/) | Submit an app to the community app wall at asccli.app |
 | [asc-appstore-release](asc-appstore-release/) | GitHub Actions workflow for App Store releases |

@@ -14,6 +14,8 @@ description: |
 
 Manage App Store preview video sets and video uploads via the `asc` CLI.
 
+> Apple has deprecated preview sets. For new work, use the [asc-asset-library](../asc-asset-library/) skill (`asc asset-videos upload` + `asc asset-placements create --placement-type APP_PREVIEW`). Product page header and search results videos also go through that skill, but as creative assets: upload with `--category CREATIVE_ASSETS` and place with `--placement-type PRODUCT_PAGE_HEADER_ASSET` or `APP_STORE_SEARCH_RESULTS_ASSET`.
+
 ## Commands
 
 ### List preview sets for a localization
