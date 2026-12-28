@@ -51,14 +51,15 @@ asc 0.19.3 and earlier can't run this check on an app that has iPhone Duo screen
 ```bash
 asc versions list --app-id <APP_ID>                              # state is PREPARE_FOR_SUBMISSION
 asc builds list --app-id <APP_ID>                                # your build: processingState VALID, expired false
-asc versions set-build --version-id <VERSION_ID> --build-id <BUILD_ID>   # link it (no command shows the linked build)
 asc version-localizations list --version-id <VERSION_ID>         # primary locale has a description
 asc asset-placements list --localization-id <PRIMARY_LOC_ID>     # and at least one APP_SCREENSHOT
 asc age-rating get --app-info-id <APP_INFO_ID>                   # a question missing from the output is unanswered
 asc version-review-detail get --version-id <VERSION_ID>          # contact email and phone
 ```
 
-Pricing has no read command here: confirm it in App Store Connect if this is the app's first release.
+These commands only read. Two things have no read command, so confirm them in App Store Connect:
+- **Linked build:** which build the version uses. `asc versions set-build` replaces it, so run that only when the user has confirmed the build.
+- **Pricing:** needed if this is the app's first release.
 
 **`asc versions submit --dry-run` is not a substitute.** It only lists the items that would be submitted; it doesn't check the build, pricing, age rating, descriptions or screenshots.
 
