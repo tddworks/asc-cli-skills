@@ -44,6 +44,24 @@ Runs 6 API checks and returns a `VersionReadiness` report.
 
 **Readiness is a pre-check, not Apple's verdict.** Apple runs more checks when the version is added to a submission — every required device screenshot size (e.g. iPad 12.9"), the content rights declaration, published App Privacy answers (check with `asc iris app-privacy get`: `blocksSubmission`) — which `check-readiness` doesn't see. So `isReadyToSubmit: true` can still be refused at submit time. When that happens, `asc versions submit` / `asc review-submissions items add` print Apple's reasons one per line (`Apple refused the review submission: … - <reason>`); relay each as something to fix. See [submit-with-products.md](../shared/submit-with-products.md).
 
+### If it fails with `Failed to decode response … APP_IPHONE_DUO`
+
+asc 0.19.3 and earlier can't run this check on an app that has iPhone Duo screenshots (fixed by [asc-cli#50](https://github.com/tddworks/asc-cli/pull/50), in the first release after 0.19.3). The app's listing is fine. Update asc if a newer version is out (`asc --version`); otherwise check each part yourself:
+
+```bash
+asc versions list --app-id <APP_ID>                              # state is PREPARE_FOR_SUBMISSION
+asc builds list --app-id <APP_ID>                                # your build: processingState VALID, expired false
+asc versions set-build --version-id <VERSION_ID> --build-id <BUILD_ID>   # link it (no command shows the linked build)
+asc version-localizations list --version-id <VERSION_ID>         # primary locale has a description
+asc asset-placements list --localization-id <PRIMARY_LOC_ID>     # and at least one APP_SCREENSHOT
+asc age-rating get --app-info-id <APP_INFO_ID>                   # a question missing from the output is unanswered
+asc version-review-detail get --version-id <VERSION_ID>          # contact email and phone
+```
+
+Pricing has no read command here: confirm it in App Store Connect if this is the app's first release.
+
+**`asc versions submit --dry-run` is not a substitute.** It only lists the items that would be submitted; it doesn't check the build, pricing, age rating, descriptions or screenshots.
+
 ### Build check fields
 
 ```json
