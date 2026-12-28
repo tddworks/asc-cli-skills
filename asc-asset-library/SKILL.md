@@ -9,7 +9,7 @@ description: |
   (2) Uploading an image or video into the library: "asc asset-images upload", "asc asset-videos upload"
   (3) Placing, listing, reordering or removing assets on a localization: "asc asset-placements create|list|reorder|delete"
   (4) Importing a screenshot export ZIP into the library: "asc screenshots import --to-library"
-  (5) A device has no screenshot set display type, e.g. iPhone Duo (IPHONE_DUO)
+  (5) asc can't create a screenshot set for a device, e.g. iPhone Duo (IPHONE_DUO)
   (6) User says "product page header", "header video", "search results asset", "creative assets",
       "asset library", "placement group", "iPhone Duo screenshots", or "upload a header/search video"
 ---
@@ -81,9 +81,11 @@ These are the sizes App Store Connect listed as of Dec 2026. Confirm them with s
 
 Videos must be 5–30 s at 30 or 60 fps, as `.mov`, `.m4v` or `.mp4`, up to 500 MB. Neither slot takes a 5244x2950 video.
 
-## Devices without a screenshot set: iPhone Duo
+## iPhone Duo: upload through the library only
 
-iPhone Duo has no `screenshot-sets` display type. Use the group `IPHONE_DUO_PROFILE` (display class `IPHONE_DUO`). As of Dec 2026 it accepts the cover size 1398x2034 and 2007x2853, in either orientation, up to 10 per version. Check with step 1.
+asc can't create a screenshot set for iPhone Duo. Use the group `IPHONE_DUO_PROFILE` (display class `IPHONE_DUO`). As of Dec 2026 it accepts the cover size 1398x2034 and 2007x2853, in either orientation, up to 10 per version. Check with step 1.
+
+Once placed, these screenshots also show up in the older API as a screenshot set of type `APP_IPHONE_DUO`, which Apple sends but doesn't document. asc 0.19.3 and earlier can't read it: `screenshot-sets list`, `versions check-readiness` and `screenshots import` without `--to-library` stop with `Failed to decode response … APP_IPHONE_DUO`. The screenshots are fine. List them with `asc asset-placements list --localization-id <LOC>`, and for readiness see [asc-check-readiness](../asc-check-readiness/SKILL.md).
 
 ## Importing an export ZIP
 
